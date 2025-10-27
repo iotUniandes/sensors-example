@@ -8,3 +8,7 @@ __pycache__/
 
 # Virtual environment
 venv/
+
+# Docker container log files 
+mosquitto/log/*
+mosquitto/etcConfig/passwd

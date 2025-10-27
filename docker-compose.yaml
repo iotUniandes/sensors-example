@@ -5,7 +5,18 @@ services:
     ports:
       - 1883:1883
     volumes:
-      #- ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/etcConfig/passwd:/etc/mosquitto/passwd
       - ./mosquitto/data:/mosquitto/data
       - ./mosquitto/log:/mosquitto/log
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./mosquitto/setUsers.sh:/usr/local/bin/setUsers.sh
+    post_start:
+    # Encrypt passwords in the passwd file after container starts
+      - command: sh -c "/usr/local/bin/setUsers.sh"
+        user: root
+        privileged: true
+    pre_stop:
+    # Set permissions to allow editing the passwd file before container stops
+      - command: chmod 704 /etc/mosquitto/passwd
+        user: root
+        privileged: true
