@@ -6,7 +6,7 @@ import { MqttService } from './mqtt.service';
 export class MqttController {
   constructor(private mqttService: MqttService) {}
 
-  @MessagePattern('/redes-measurements/#')
+  @MessagePattern('/laboratorio-mqtt/#')
   getNotification(data: any) {
     this.mqttService.createSenseMeasurement(
       data.value,

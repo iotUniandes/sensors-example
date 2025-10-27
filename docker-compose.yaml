@@ -59,3 +59,16 @@ services:
         condition: service_healthy
     env_file:
       - .env
+
+  grafana:
+    image: grafana/grafana-oss
+    container_name: grafana
+    ports:
+      - ${GRAFANA_PORT}:3000
+    depends_on:
+      db:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+    volumes:
+      - ./grafana:/var/lib/grafana

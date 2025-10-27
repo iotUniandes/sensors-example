@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
 import paho.mqtt.client as mqtt
-import os 
+import os
 import json
 import random
 import time
@@ -18,6 +18,8 @@ topico = "/laboratorio-mqtt/1"
 Función para conectarse al broker MQTT
 obtiene la información de conexión desde las variables de entorno definidas en el archivo .env
 '''
+
+
 def conectar_a_mqtt():
     # Cargar variables de entorno desde el archivo .env
     load_dotenv(join(dirname(__file__), '.env'))
@@ -28,10 +30,10 @@ def conectar_a_mqtt():
     else:
         # Paho MQTT espera que el puerto sea un entero
         puerto_servidor = int(puerto_servidor)
-    
 
     # Función que se ejecuta cuando se conecta al broker
     # Imprime un mensaje dependiendo del resultado de la conexión
+
     def on_connect(cliente, info_usuario, banderas, rc):
         if rc == 0:
             print("Se ha conectado al Broker MQTT!!!")
@@ -44,17 +46,22 @@ def conectar_a_mqtt():
     cliente.connect(direccion_servidor, puerto_servidor)
     return cliente
 
+
 '''
 Este método se encarga de publicar un mensaje al broker MQTT.
 '''
+
+
 def publicar(cliente):
     while True:
-        valor = random.randint(1, 25) # Valor de temperatura en Celsius
-        id_sensor = random.randint(1, 1000) # Deberían ponerse de acuerdo con sus compañeros para no repetir IDs
-        id_unidad_de_medida = 1 # 1: temperatura
+        valor = random.randint(1, 25)  # Valor de temperatura en Celsius
+        # Deberían ponerse de acuerdo con sus compañeros para no repetir IDs
+        id_sensor = random.randint(1, 2)
+        id_unidad_de_medida = 1  # 1: temperatura
 
         # Crear el mensaje en formato JSON
-        mensaje = json.dumps({"sensorId": id_sensor, "phenomenonId": id_unidad_de_medida, "value": valor})
+        mensaje = json.dumps(
+            {"sensorId": id_sensor, "phenomenonId": id_unidad_de_medida, "value": valor})
         # Publicar el mensaje en el topico definido
         result = cliente.publish(topico, mensaje)
         status = result[0]
@@ -64,6 +71,7 @@ def publicar(cliente):
             print(f"Error al enviar mensaje al topico {topico}")
         # Enviamos mensajes cada 10 segundos
         time.sleep(10)
+
 
 if __name__ == '__main__':
     cliente = conectar_a_mqtt()
