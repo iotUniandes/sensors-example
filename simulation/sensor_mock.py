@@ -56,7 +56,7 @@ def publicar(cliente):
     while True:
         valor = random.randint(1, 25)  # Valor de temperatura en Celsius
         # Deberían ponerse de acuerdo con sus compañeros para no repetir IDs
-        id_sensor = random.randint(1, 2)
+        id_sensor = 1  # ID del sensor
         id_unidad_de_medida = 1  # 1: temperatura
 
         # Crear el mensaje en formato JSON

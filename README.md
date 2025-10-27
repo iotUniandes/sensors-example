@@ -4,24 +4,46 @@ Este es un ejemplo simple de cómo implementar un broker MQTT utilizando docker 
 
 ## Requisitos
 
-- Docker
-- Python 3.x
+- [Docker](https://www.docker.com/get-started/)
+- [Python 3.x](https://www.python.org/downloads/)
 
-## Instrucciones para desplegar el broker MQTT
+## Clonar repositorio
 
 1. Clona este repositorio:
    ```bash
    git clone https://github.com/iotUniandes/sensors-example.git
    ```
-2. Navega al directorio del proyecto:
+2. Acceder al directorio del proyecto:
    ```bash
    cd sensors-example
    ```
-3. Construye y levanta el contenedor Docker que contiene el broker MQTT:
+3. Abra el repositorio en Visual Studio:
+   ```bash
+   code .
+   ```
+
+## Despliegue de la arquitectura
+
+> **_IMPORTANTE:_** Docker debe estar corriendo antes de ejecutar los comandos
+
+1. Actualice el nombre del archivo [example.env](example.env) por solamente `.env` y defina las variables de entorno importante para el despliegue de la arquitectura.
+
+2. Construye y levanta los contenedores Docker que contiene la arquitectura:
    ```bash
    docker compose up -d
    ```
-4. Conecta los clientes MQTT a tu dirección IP local y al puerto 1883. Puedes usar cualquier cliente de MQTT (mosquitto_sub, mqttx, pahoMQTT (python), etc.).
+
+## Acceso a Grafana
+
+1. Ingrese al siguiente enlace, donde debe estar corriendo el [dashboard de Grafana](http://localhost/login)
+
+2. Ingrese como usuario administrador con las credenciales por default
+   ```bash
+   username = admin
+   password = Laboratorio_MQTT
+   ```
+
+> **_IMPORTANTE:_** Cambie la contraseña por defecto por otra más segura. Puede actualizar la contraseña desde el [panel de configuración](http://localhost/admin/users/edit/u000000001)
 
 ## Instrucciones para ejecutar la simulación
 
